@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Goofy — AI Video Clipping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#09090b;--bg2:#111114;--bg3:#18181c;
+  --border:#ffffff10;--border2:#ffffff18;
+  --text:#f4f4f5;--muted:#71717a;--muted2:#52525b;
+  --accent:#a78bfa;--accent2:#7c3aed;--accent3:#c4b5fd;
+  --green:#34d399;--green-bg:#052e16;
+  --serif:'Syne',sans-serif;--sans:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(9,9,11,0.75);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--text);text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav-center{display:flex;gap:32px}
+.nav-center a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-center a:hover{color:var(--text)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-ghost{font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--border2);padding:8px 18px;border-radius:8px;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.btn-ghost:hover{color:var(--text);border-color:#ffffff30}
+.btn-nav{font-size:13px;font-weight:500;color:#fff;background:var(--accent2);border:none;padding:9px 20px;border-radius:8px;cursor:pointer;font-family:var(--sans);transition:all .2s;box-shadow:0 0 20px #7c3aed40}
+.btn-nav:hover{background:#6d28d9;box-shadow:0 0 30px #7c3aed60}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.glow{position:absolute;pointer-events:none;border-radius:50%}
+.g1{top:15%;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,#7c3aed20 0%,transparent 70%)}
+.g2{top:35%;left:15%;width:350px;height:350px;background:radial-gradient(ellipse,#a78bfa10 0%,transparent 70%)}
+.g3{top:25%;right:10%;width:300px;height:300px;background:radial-gradient(ellipse,#34d39910 0%,transparent 70%)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid #ffffff14;padding:6px 16px 6px 10px;border-radius:100px;font-size:12px;color:var(--accent3);margin-bottom:32px;animation:up .6s ease both}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:var(--serif);font-size:clamp(44px,7vw,82px);font-weight:800;line-height:1.05;letter-spacing:-2px;color:var(--text);margin-bottom:24px;animation:up .7s .1s ease both}
+.grad{display:block;background:linear-gradient(135deg,var(--accent) 0%,var(--accent3) 50%,#f9a8d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--muted);line-height:1.65;max-width:440px;margin:0 auto 40px;font-weight:300;animation:up .7s .2s ease both}
+.ibox{width:100%;max-width:560px;background:#ffffff08;border:1px solid #ffffff14;border-radius:16px;padding:6px;display:flex;gap:6px;align-items:center;margin:0 auto 16px;animation:up .7s .3s ease both;transition:border-color .3s}
+.ibox:focus-within{border-color:#7c3aed60;box-shadow:0 0 0 3px #7c3aed15}
+.ibox input{flex:1;background:transparent;border:none;outline:none;font-size:15px;color:var(--text);padding:10px 14px;font-family:var(--sans)}
+.ibox input::placeholder{color:var(--muted2)}
+.btn-cta{background:var(--accent2);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:all .2s;box-shadow:0 0 20px #7c3aed40}
+.btn-cta:hover{background:#6d28d9;transform:translateY(-1px);box-shadow:0 4px 30px #7c3aed50}
+.hnote{font-size:13px;color:var(--muted2);animation:up .7s .4s ease both}
+.plats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;animation:up .7s .5s ease both}
+.plat{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);background:#ffffff06;border:1px solid var(--border);padding:7px 14px;border-radius:100px}
+.pd{width:7px;height:7px;border-radius:50%}
+.stats{display:flex;justify-content:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.stat{flex:1;max-width:220px;text-align:center;padding:28px 20px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sn{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--text);margin-bottom:4px}
+.sl{font-size:12px;color:var(--muted)}
+.sec{padding:96px 40px;position:relative}
+.sec.alt{background:var(--bg2)}
+.stag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.stitle{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-1px;color:var(--text);margin-bottom:12px;line-height:1.1}
+.ssub{font-size:16px;color:var(--muted);max-width:400px;line-height:1.6;font-weight:300}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;max-width:1000px;margin:56px auto 0}
+.bc{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
+.bc:hover{border-color:var(--border2);transform:translateY(-2px)}
+.b1{grid-column:span 7}.b2{grid-column:span 5}.b3{grid-column:span 5}.b4{grid-column:span 7}.b5{grid-column:span 4}.b6{grid-column:span 4}.b7{grid-column:span 4}
+.ci{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:20px}
+.bc h3{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--text);margin-bottom:8px}
+.bc p{font-size:14px;color:var(--muted);line-height:1.55;font-weight:300}
+.cv{margin-top:20px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);padding:16px}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:860px;margin:56px auto 0}
+.sb{background:var(--bg2);padding:40px 32px;position:relative}
+.sbn{font-family:var(--serif);font-size:48px;font-weight:800;color:#ffffff06;position:absolute;top:20px;right:24px;line-height:1;pointer-events:none}
+.siw{width:48px;height:48px;border-radius:12px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px;background:var(--bg3)}
+.sb h3{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px}
+.sb p{font-size:14px;color:var(--muted);line-height:1.55;font-weight:300}
+.stp{display:inline-block;margin-top:16px;font-size:11px;color:var(--accent3);background:#7c3aed15;border:1px solid #7c3aed30;padding:3px 10px;border-radius:100px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:960px;margin:56px auto 0}
+.tc{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:26px;transition:border-color .3s}
+.tc:hover{border-color:var(--border2)}
+.stars{display:flex;gap:3px;margin-bottom:16px}
+.star{color:#fbbf24;font-size:13px}
+.tc blockquote{font-size:14px;color:#a1a1aa;line-height:1.65;font-weight:300;margin-bottom:20px;font-style:italic}
+.ta{display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700}
+.an{font-size:13px;font-weight:500;color:var(--text)}
+.ar{font-size:12px;color:var(--muted2)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:860px;margin:56px auto 0}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px}
+.pc.pro{background:linear-gradient(145deg,#18181c,#1a1025);border:1px solid #7c3aed40;box-shadow:0 0 40px #7c3aed15}
+.pn{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:20px;text-transform:uppercase;letter-spacing:1.5px}
+.pp{font-family:var(--serif);font-size:42px;font-weight:800;color:var(--text);letter-spacing:-1px;margin-bottom:4px}
+.pp sup{font-size:20px;font-weight:400;vertical-align:top;margin-top:10px;display:inline-block}
+.pp span{font-size:16px;font-weight:300;color:var(--muted);letter-spacing:0}
+.pd2{font-size:13px;color:var(--muted2);margin-bottom:28px}
+.pdiv{height:1px;background:var(--border);margin:0 0 24px}
+.pf{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pf li{display:flex;align-items:center;gap:10px;font-size:14px;color:#a1a1aa;font-weight:300}
+.ck{width:16px;height:16px;border-radius:50%;background:var(--green-bg);border:1px solid #34d39930;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pbtn{width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.pbtn.o{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.pbtn.o:hover{border-color:#ffffff30;color:var(--text)}
+.pbtn.f{background:var(--accent2);color:#fff;border:none;box-shadow:0 0 20px #7c3aed40}
+.pbtn.f:hover{background:#6d28d9;box-shadow:0 0 30px #7c3aed60}
+.pbadge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--accent3);background:#7c3aed20;border:1px solid #7c3aed40;padding:4px 12px;border-radius:100px;margin-bottom:20px}
+.cta-s{text-align:center;padding:96px 40px;border-top:1px solid var(--border);position:relative;overflow:hidden}
+.cta-s::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,#7c3aed18 0%,transparent 70%);pointer-events:none}
+.cta-s h2{font-family:var(--serif);font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-1.5px;color:var(--text);margin-bottom:16px;line-height:1.1}
+.cta-s p{font-size:17px;color:var(--muted);margin-bottom:36px;font-weight:300}
+.btnl{background:var(--accent2);color:#fff;border:none;padding:16px 36px;border-radius:12px;font-size:16px;font-weight:500;cursor:pointer;font-family:var(--sans);box-shadow:0 0 40px #7c3aed50;transition:all .2s}
+.btnl:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 8px 40px #7c3aed60}
+footer{border-top:1px solid var(--border);padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.fl{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text)}
+.fl em{color:var(--accent);font-style:normal}
+.flinks{display:flex;gap:24px}
+.flinks a{font-size:13px;color:var(--muted2);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--muted)}
+.fc{font-size:12px;color:var(--muted2)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  nav{padding:14px 20px}.nav-center{display:none}
+  .hero h1{letter-spacing:-1.5px}
+  .ibox{flex-direction:column;padding:10px}.ibox input{padding:10px}.btn-cta{width:100%}
+  .bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 1}
+  .stg{grid-template-columns:1fr}.tg{grid-template-columns:1fr}.pg{grid-template-columns:1fr}
+  .stats{flex-wrap:wrap}.stat{min-width:50%;border-right:none;border-bottom:1px solid var(--border)}
+  .sec{padding:64px 20px}
+  footer{flex-direction:column;align-items:flex-start;padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Go<em>ofy</em></a>
+  <div class="nav-center">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost">Sign in</button>
+    <button class="btn-nav">Start free →</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="badge"><div class="bdot"></div>AI-powered · Now in beta</div>
+  <h1>Your long videos,<br><span class="grad">turned viral clips.</span></h1>
+  <p>AI finds your best moments. You pick the winners. Export in 9:16 for TikTok, Shorts, and Reels — in minutes, not hours.</p>
+  <div class="ibox">
+    <input type="text" placeholder="Paste YouTube, TikTok, or any video URL…"/>
+    <button class="btn-cta">Start clipping free</button>
+  </div>
+  <div class="hnote">Free to start · No credit card required</div>
+  <div class="plats">
+    <div class="plat"><div class="pd" style="background:#FF0050"></div>TikTok</div>
+    <div class="plat"><div class="pd" style="background:#FF0000"></div>YouTube</div>
+    <div class="plat"><div class="pd" style="background:#E1306C"></div>Instagram</div>
+    <div class="plat"><div class="pd" style="background:#0A66C2"></div>LinkedIn</div>
+    <div class="plat"><div class="pd" style="background:#1877F2"></div>Facebook</div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="sn">2.4M+</div><div class="sl">Clips exported</div></div>
+  <div class="stat"><div class="sn">48K</div><div class="sl">Active creators</div></div>
+  <div class="stat"><div class="sn">18×</div><div class="sl">Faster than manual</div></div>
+  <div class="stat"><div class="sn">4.9★</div><div class="sl">Average rating</div></div>
+</div>
+
+<section class="sec" id="features">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="stag">Features</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div class="stitle">Built different.<br>Works different.</div>
+      <div class="ssub">Every feature designed for creators who ship content daily.</div>
+    </div>
+    <div class="bento">
+      <div class="bc b1">
+        <div class="ci" style="background:#7c3aed20">✨</div>
+        <h3>AI highlight detection</h3>
+        <p>Our model scans your entire video, scores every moment by engagement potential, and surfaces the clips most likely to perform.</p>
+        <div class="cv">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:500">AI confidence scores</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="font-size:11px;color:var(--muted2);width:60px">0:00–0:42</div>
+              <div style="flex:1;height:5px;border-radius:3px;background:var(--border)"><div style="width:92%;height:100%;border-radius:3px;background:var(--accent)"></div></div>
+              <div style="font-size:11px;color:var(--accent3)">92%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="font-size:11px;color:var(--muted2);width:60px">1:14–1:58</div>
+              <div style="flex:1;height:5px;border-radius:3px;background:var(--border)"><div style="width:78%;height:100%;border-radius:3px;background:#a78bfa"></div></div>
+              <div style="font-size:11px;color:var(--accent3)">78%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="font-size:11px;color:var(--muted2);width:60px">2:33–3:01</div>
+              <div style="flex:1;height:5px;border-radius:3px;background:var(--border)"><div style="width:85%;height:100%;border-radius:3px;background:#c4b5fd"></div></div>
+              <div style="font-size:11px;color:var(--accent3)">85%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bc b2">
+        <div class="ci" style="background:#052e16">💬</div>
+        <h3>Auto captions</h3>
+        <p>Transcribe in 30+ languages. Full control over font, size, color, animation, and position. Looks like every viral video you've seen.</p>
+        <div class="cv" style="text-align:center">
+          <div style="width:64px;height:110px;border:2px solid var(--border2);border-radius:12px;background:var(--bg3);margin:0 auto;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:94px;border-radius:8px;background:linear-gradient(180deg,#1a1a2e,#7c3aed30);display:flex;align-items:flex-end;padding:6px">
+              <div style="font-size:6px;font-weight:700;color:#fff;background:#7c3aed;padding:2px 4px;border-radius:2px;width:100%;text-align:center">This changed everything</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--muted)">9:16 preview</div>
+        </div>
+      </div>
+      <div class="bc b3">
+        <div class="ci" style="background:#1a1025">📱</div>
+        <h3>Smart reframing</h3>
+        <p>Auto-crop 16:9 to 9:16 portrait. Keyframe the position for dynamic shots that follow the action.</p>
+      </div>
+      <div class="bc b4">
+        <div class="ci" style="background:#0c1a0c">✂️</div>
+        <h3>Frame-accurate timeline editor</h3>
+        <p>Split, cut, trim, and export multiple segments with zero compromises. No arbitrary clip length limits.</p>
+        <div class="cv">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Timeline</div>
+          <div style="display:flex;gap:4px;align-items:center">
+            <div style="height:6px;border-radius:3px;background:var(--border2);width:15%"></div>
+            <div style="height:6px;border-radius:3px;background:var(--accent);width:28%;position:relative"></div>
+            <div style="height:6px;border-radius:3px;background:var(--border2);width:12%"></div>
+            <div style="height:6px;border-radius:3px;background:#34d399;width:22%"></div>
+            <div style="height:6px;border-radius:3px;background:var(--border2);width:23%"></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <div style="font-size:10px;color:var(--accent3);background:#7c3aed15;padding:2px 8px;border-radius:4px">Clip 1 · 0:42</div>
+            <div style="font-size:10px;color:#34d399;background:#052e16;padding:2px 8px;border-radius:4px">Clip 2 · 0:28</div>
+          </div>
+        </div>
+      </div>
+      <div class="bc b5">
+        <div class="ci" style="background:#1a1025">🎨</div>
+        <h3>Templates</h3>
+        <p>Start from a template, customize everything. AI suggests — you decide.</p>
+      </div>
+      <div class="bc b6">
+        <div class="ci" style="background:#0c1a1a">🚀</div>
+        <h3>Multi-platform export</h3>
+        <p>TikTok, Shorts, Reels, LinkedIn — perfectly sized in one click.</p>
+      </div>
+      <div class="bc b7">
+        <div class="ci" style="background:#1a0c0c">🎬</div>
+        <h3>Batch export</h3>
+        <p>Export all your clips at once. Save hours every week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="how">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <div class="stag">How it works</div>
+    <div class="stitle">Three steps. One great clip.</div>
+    <div class="stg">
+      <div class="sb">
+        <div class="sbn">01</div>
+        <div class="siw">📤</div>
+        <h3>Upload your video</h3>
+        <p>Paste any video URL or drag and drop a file. We support YouTube, TikTok, Vimeo, and direct uploads up to 4K.</p>
+        <span class="stp">Takes 10 seconds</span>
+      </div>
+      <div class="sb" style="border-left:1px solid var(--border);border-right:1px solid var(--border)">
+        <div class="sbn">02</div>
+        <div class="siw">🤖</div>
+        <h3>AI picks highlights</h3>
+        <p>Our model analyzes energy, speech, and visual activity to find your best moments. Review and select your clips.</p>
+        <span class="stp">AI does the hard work</span>
+      </div>
+      <div class="sb">
+        <div class="sbn">03</div>
+        <div class="siw">✅</div>
+        <h3>Edit, caption, export</h3>
+        <p>Add auto-generated captions, adjust the reframe, apply a template, and export for every platform.</p>
+        <span class="stp">Under 5 minutes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="text-align:center">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="stag">Testimonials</div>
+    <div class="stitle">Loved by 48,000 creators</div>
+    <div class="tg">
+      <div class="tc">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote>"With Goofy I make several Shorts from a long video in minutes. Before it was impossible to produce so many clips in one day."</blockquote>
+        <div class="ta"><div class="av" style="background:#3b0764;color:#c4b5fd">JK</div><div><div class="an">Jake Kim</div><div class="ar">YouTube · 250K subscribers</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote>"I turn my long-form content into ready-to-share clips in minutes. It used to take me hours just to find the right moments."</blockquote>
+        <div class="ta"><div class="av" style="background:#052e16;color:#34d399">SR</div><div><div class="an">Sofia Reyes</div><div class="ar">Podcast host · TikTok creator</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <blockquote>"I use Goofy to create all the Shorts for my channel. The AI captions alone save me 2 hours per video. Worth every dollar."</blockquote>
+        <div class="ta"><div class="av" style="background:#1c1917;color:#fbbf24">MT</div><div><div class="an">Marcus Tan</div><div class="ar">Fitness coach · 180K followers</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="pricing" style="text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="stag">Pricing</div>
+    <div class="stitle">Simple pricing. No surprises.</div>
+    <div class="pg">
+      <div class="pc">
+        <div class="pn">Free</div>
+        <div class="pp"><sup>$</sup>0<span>/mo</span></div>
+        <div class="pd2">Perfect to explore Goofy</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>5 clips per month</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>720p export quality</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Auto captions</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>3 export formats</li>
+        </ul>
+        <button class="pbtn o">Get started free</button>
+      </div>
+      <div class="pc pro">
+        <div class="pbadge">⚡ Most popular</div>
+        <div class="pn">Pro</div>
+        <div class="pp"><sup>$</sup>29<span>/mo</span></div>
+        <div class="pd2">For serious creators</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Unlimited clips</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>4K export quality</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>AI highlight detection</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Smart reframing</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Templates & overlays</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Priority support</li>
+        </ul>
+        <button class="pbtn f">Start 7-day free trial</button>
+      </div>
+      <div class="pc">
+        <div class="pn">Team</div>
+        <div class="pp"><sup>$</sup>79<span>/mo</span></div>
+        <div class="pd2">For agencies & studios</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Everything in Pro</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>5 team seats</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Shared workspace</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Custom branding</li>
+          <li><div class="ck"><svg viewBox="0 0 8 8" width="8" height="8"><polyline points="1,4 3,6 7,2" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>Dedicated support</li>
+        </ul>
+        <button class="pbtn o">Contact sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s">
+  <h2>Ready to clip smarter?</h2>
+  <p>Join 48,000 creators. Your first 5 clips are free.</p>
+  <button class="btnl">Get started for free →</button>
+</section>
+
+<footer>
+  <div class="fl">Go<em>ofy</em></div>
+  <div class="flinks">
+    <a href="#">Features</a><a href="#">Pricing</a><a href="#">Blog</a>
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+  <div class="fc">© 2026 Goofy Inc.</div>
+</footer>
+
+</body>
+</html>
